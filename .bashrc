@@ -89,7 +89,7 @@ if [ -f ~/.dotfiles/.commonrc ]; then
 fi
 
 # Oh My Posh
-eval "$(oh-my-posh --init --shell bash --config ~/.cache/oh-my-posh/themes/mojada.omp.json)"
+eval "$(oh-my-posh init bash --config ~/.dotfiles/oh-my-posh/themes/onedark.omp.json)"
 
 fastfetch
 
