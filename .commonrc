@@ -1,0 +1,43 @@
+# Common configuration for bash and zsh
+
+# Aliases
+alias ll="ls -al"
+alias winget="winget.exe"
+alias explorer="explorer.exe"
+
+# Replace APT with Nala
+if command -v nala >/dev/null; then
+  apt() { 
+    command nala "$@"
+  }
+  sudo() {
+    if [ "$1" = "apt" ]; then
+      shift
+      command sudo nala "$@"
+    else
+      command sudo "$@"
+    fi
+  }
+fi
+
+# Path
+export PATH="$HOME/.local/bin:$PATH"
+
+# NVM
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+
+# Bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+# SDKMAN
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+# WSL Path Fix (prevent windows node/nvm from interfering)
+if grep -q "Microsoft" /proc/version 2>/dev/null; then
+    export PATH=$(echo "$PATH" | tr ':' '\n' | grep -vE '/mnt/c/.*(nvm|nodejs)' | tr '\n' ':' | sed 's/:$//')
+fi

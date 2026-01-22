@@ -17,6 +17,19 @@ else
     echo "Created ~/.zshrc symlink"
 fi
 
+# Create .bashrc symlink
+if [ -L "$HOME/.bashrc" ]; then
+    echo "~/.bashrc symlink already exists, skipping"
+elif [ -f "$HOME/.bashrc" ]; then
+    echo "~/.bashrc exists as a file, backing up to ~/.bashrc.bak"
+    mv "$HOME/.bashrc" "$HOME/.bashrc.bak"
+    ln -s "$DOTFILES_DIR/.bashrc" "$HOME/.bashrc"
+    echo "Created ~/.bashrc symlink"
+else
+    ln -s "$DOTFILES_DIR/.bashrc" "$HOME/.bashrc"
+    echo "Created ~/.bashrc symlink"
+fi
+
 # Create fastfetch config symlink
 mkdir -p "$HOME/.config/fastfetch"
 if [ -L "$HOME/.config/fastfetch/config.jsonc" ]; then
