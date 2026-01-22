@@ -8,10 +8,10 @@ alias explorer="explorer.exe"
 alias zshrc="code ~/.zshrc"
 alias ll="ls -al"
 
-neofetch
+fastfetch
 
 # Oh My Posh
-eval "$(oh-my-posh init zsh --config ~/.dotfiles/oh-my-posh/themes/mojada.omp.json)"
+eval "$(oh-my-posh init zsh --config ~/.dotfiles/oh-my-posh/themes/onedark.omp.json)"
 
 # Replace APT with Nala
 apt() { 
