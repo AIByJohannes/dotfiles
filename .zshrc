@@ -14,3 +14,7 @@ fastfetch
 
 # Oh My Posh
 eval "$(oh-my-posh init zsh --config ~/.dotfiles/oh-my-posh/themes/onedark.omp.json)"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/johannes/.local/bin:$PATH"

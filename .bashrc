@@ -107,3 +107,20 @@ else
 fi
 unset __conda_setup
 # <<< conda initialize <<<
+# opencode
+export PATH=/home/johannes/.opencode/bin:$PATH
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/johannes/.local/bin:$PATH"
+
+
+# Antigravity CLI: keyring support for WSL
+if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
+  eval "$(dbus-launch --sh-syntax)"
+fi
+
+if command -v gnome-keyring-daemon >/dev/null 2>&1; then
+  gnome-keyring-daemon --unlock <<< "" >/dev/null 2>&1 || true
+  eval "$(gnome-keyring-daemon --start --components=secrets)" >/dev/null 2>&1 || true
+fi
