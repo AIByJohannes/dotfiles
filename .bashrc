@@ -117,10 +117,10 @@ export PATH="/home/johannes/.local/bin:$PATH"
 
 # Antigravity CLI: keyring support for WSL
 if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
-  eval "$(dbus-launch --sh-syntax)"
+  eval "$(dbus-launch --sh-syntax 2>/dev/null)" >/dev/null 2>&1
 fi
 
 if command -v gnome-keyring-daemon >/dev/null 2>&1; then
   gnome-keyring-daemon --unlock <<< "" >/dev/null 2>&1 || true
-  eval "$(gnome-keyring-daemon --start --components=secrets)" >/dev/null 2>&1 || true
+  eval "$(gnome-keyring-daemon --start --components=secrets 2>/dev/null)" >/dev/null 2>&1 || true
 fi
